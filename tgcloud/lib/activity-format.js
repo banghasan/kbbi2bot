@@ -6,7 +6,10 @@ function fallbackIdentity(message) {
 }
 
 function clean(value, maxLength = 120) {
-  return String(value ?? 'Tidak diketahui').replace(/[\r\n]+/gu, ' ').slice(0, maxLength);
+  return String(value ?? 'Tidak diketahui')
+    .replace(/[\r\n]+/gu, ' ')
+    .replace(/[\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/gu, '')
+    .slice(0, maxLength);
 }
 
 function userName(user) {
@@ -33,7 +36,7 @@ export function requesterFields(message) {
     : escapeMarkdown(label);
   const displayName = profileLink(clean(userName(user)));
   const username = user?.username
-    ? profileLink(`@${clean(user.username, 64)}`)
+    ? `[${escapeMarkdown(`@${clean(user.username, 64)}`)}](https://t.me/${encodeURIComponent(clean(user.username, 64))})`
     : '';
   const chatType = clean(message?.chat?.type || 'guest', 32);
   const fields = [
@@ -49,11 +52,12 @@ export function requesterFields(message) {
 }
 
 export function formatActivityLog(message, query, status = 'ok') {
+  const fields = requesterFields(message).join('<br>\n');
   return [
     `# ![📚](tg://emoji?id=${CUSTOM_EMOJI_IDS.book}) Permintaan KBBI`,
     '',
-    ...requesterFields(message),
-    `![📝](tg://emoji?id=${CUSTOM_EMOJI_IDS.query}) **Query:** \`${clean(query)}\``,
-    statusLabel(status),
-  ].join('<br>\n');
+    `> ${escapeMarkdown(clean(query))}`,
+    '',
+    `${fields}<br>\n${statusLabel(status)}`,
+  ].join('\n');
 }
