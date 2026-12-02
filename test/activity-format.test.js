@@ -12,8 +12,8 @@ test('activity log includes identity, mode, chat type, and query', () => {
   assert.match(output, /!\[🔤\]\(tg:\/\/emoji\?id=5841276284155467413\) `123`/u);
   assert.match(output, /\*\*Mode:\*\* Private/u);
   assert.match(output, /\*\*Chat:\*\* private/u);
-  assert.match(output, /> rumah sakit\n\n/u);
-  assert.match(output, /!\[✅\]\(tg:\/\/emoji\?id=4956454790012863177\) Ditemukan/u);
+  assert.match(output, /> !\[✅\]\(tg:\/\/emoji\?id=4956454790012863177\) rumah sakit\n\n/u);
+  assert.match(output, /> !\[✅\]\(tg:\/\/emoji\?id=4956454790012863177\) rumah sakit/u);
   assert.match(output, /\n\n/u);
 });
 
@@ -25,8 +25,8 @@ test('activity log identifies guest requests and removes line breaks', () => {
 
   assert.match(output, /\*\*Mode:\*\* Guest/u);
   assert.match(output, /\*\*Chat:\*\* guest/u);
-  assert.match(output, /> baris baru\n\n/u);
-  assert.match(output, /Tidak ditemukan/u);
+  assert.match(output, /> !\[❌\]\(tg:\/\/emoji\?id=5438630285635757876\) baris baru\n\n/u);
+  assert.match(output, /> !\[❌\]\(tg:\/\/emoji\?id=5438630285635757876\) baris baru/u);
   assert.doesNotMatch(output, /tanpa username/u);
 });
 

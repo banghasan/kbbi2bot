@@ -17,14 +17,14 @@ function userName(user) {
   return name || 'Tidak diketahui';
 }
 
-function statusLabel(status) {
+function statusEmoji(status) {
   return {
-    ok: `![✅](tg://emoji?id=${CUSTOM_EMOJI_IDS.found}) Ditemukan`,
-    not_found: `![❌](tg://emoji?id=${CUSTOM_EMOJI_IDS.notFoundResult}) Tidak ditemukan`,
-    rate_limited: '🚦 Rate limit',
-    busy: '⏳ Sedang sibuk',
-    source_error: '⚠️ Sumber tidak tersedia',
-  }[status] ?? 'ℹ️ Selesai';
+    ok: `![✅](tg://emoji?id=${CUSTOM_EMOJI_IDS.found})`,
+    not_found: `![❌](tg://emoji?id=${CUSTOM_EMOJI_IDS.notFoundResult})`,
+    rate_limited: '🚦',
+    busy: '⏳',
+    source_error: '⚠️',
+  }[status] ?? 'ℹ️';
 }
 
 export function requesterFields(message) {
@@ -56,8 +56,8 @@ export function formatActivityLog(message, query, status = 'ok') {
   return [
     `# ![📚](tg://emoji?id=${CUSTOM_EMOJI_IDS.book}) Permintaan KBBI`,
     '',
-    `> ${escapeMarkdown(clean(query))}`,
+    `> ${statusEmoji(status)} ${escapeMarkdown(clean(query))}`,
     '',
-    `${fields}<br>\n${statusLabel(status)}`,
+    fields,
   ].join('\n');
 }
