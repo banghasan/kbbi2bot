@@ -51,3 +51,13 @@ test('splits numbered definitions embedded in one KBBI definition', () => {
   assert.deepEqual(parsed.entries[0].definitions.map((definition) => definition.number), [1, 2]);
   assert.match(parsed.entries[0].definitions[1].text, /sesuatu yang buruk/);
 });
+
+test('keeps an unnumbered first definition before marker 2', () => {
+  const parsed = parseKBBIResponse([
+    { x: 1, w: 'makan', d: '<b>ma&#183;kan</b> <em>v</em> memasukkan makanan pokok ke dalam mulut; <b>2</b> <em>v</em> memasukkan sesuatu ke dalam mulut' },
+  ], 'makan');
+
+  assert.deepEqual(parsed.entries[0].definitions.map((definition) => definition.number), [1, 2]);
+  assert.match(parsed.entries[0].definitions[0].text, /memasukkan makanan pokok/u);
+  assert.match(parsed.entries[0].definitions[1].text, /memasukkan sesuatu/u);
+});

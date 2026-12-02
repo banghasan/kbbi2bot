@@ -67,6 +67,11 @@ function parseDefinitionSegment(segment, fallbackWord) {
   const definitions = [];
 
   if (numbered.length) {
+    const contentStart = headTag
+      ? headTag.index + headTag[0].length + (grammarMatch?.[0].length ?? 0)
+      : 0;
+    const implicitFirstText = htmlToMarkdown(segment.slice(contentStart, numbered[0].index));
+    if (implicitFirstText) definitions.push({ number: 1, text: implicitFirstText });
     for (let i = 0; i < numbered.length && definitions.length < MAX_DEFINITIONS; i += 1) {
       const start = numbered[i].index + numbered[i][0].length;
       const end = numbered[i + 1]?.index ?? segment.length;
