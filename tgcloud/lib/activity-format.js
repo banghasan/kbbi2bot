@@ -35,14 +35,17 @@ export function requesterFields(message) {
   const username = user?.username
     ? profileLink(`@${clean(user.username, 64)}`)
     : '';
-  const userLabel = username ? `${displayName} (${username})` : displayName;
   const chatType = clean(message?.chat?.type || 'guest', 32);
-  return [
-    `![📌](tg://emoji?id=${CUSTOM_EMOJI_IDS.pin}) **Pengguna:** ${userLabel}`,
-    `![ℹ️](tg://emoji?id=${CUSTOM_EMOJI_IDS.info}) **ID:** \`${clean(user?.id ?? fallbackIdentity(message), 32)}\``,
+  const fields = [
+    `![🙎](tg://emoji?id=${CUSTOM_EMOJI_IDS.user}) ${displayName}`,
+  ];
+  if (username) fields.push(`![👤](tg://emoji?id=${CUSTOM_EMOJI_IDS.username}) ${username}`);
+  fields.push(
+    `![🔤](tg://emoji?id=${CUSTOM_EMOJI_IDS.userId}) \`${clean(user?.id ?? fallbackIdentity(message), 32)}\``,
     `![➡️](tg://emoji?id=${CUSTOM_EMOJI_IDS.arrow}) **Mode:** ${mode}`,
     `![💬](tg://emoji?id=${CUSTOM_EMOJI_IDS.chat}) **Chat:** ${chatType}`,
-  ];
+  );
+  return fields;
 }
 
 export function formatActivityLog(message, query, status = 'ok') {

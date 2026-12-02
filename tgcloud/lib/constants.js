@@ -40,4 +40,7 @@ export const CUSTOM_EMOJI_IDS = Object.freeze({
   query: '5235570365094188078',
   found: '4956454790012863177',
   notFoundResult: '5438630285635757876',
+  username: '5258011929993026890',
+  user: '5262659496924180658',
+  userId: '5841276284155467413',
 });

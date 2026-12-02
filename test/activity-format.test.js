@@ -8,8 +8,8 @@ test('activity log includes identity, mode, chat type, and query', () => {
     chat: { type: 'private' },
   }, 'rumah sakit', 'ok');
 
-  assert.match(output, /\[Budi Santoso\]\(tg:\/\/user\?id=123\) \(\[@budi\]\(tg:\/\/user\?id=123\)\)/u);
-  assert.match(output, /\*\*ID:\*\* `123`/u);
+  assert.match(output, /\[Budi Santoso\]\(tg:\/\/user\?id=123\)[\s\S]*\[@budi\]\(tg:\/\/user\?id=123\)/u);
+  assert.match(output, /!\[🔤\]\(tg:\/\/emoji\?id=5841276284155467413\) `123`/u);
   assert.match(output, /\*\*Mode:\*\* Private/u);
   assert.match(output, /\*\*Chat:\*\* private/u);
   assert.match(output, /\*\*Query:\*\* `rumah sakit`/u);
@@ -27,4 +27,5 @@ test('activity log identifies guest requests and removes line breaks', () => {
   assert.match(output, /\*\*Chat:\*\* guest/u);
   assert.match(output, /\*\*Query:\*\* `baris baru`/u);
   assert.match(output, /Tidak ditemukan/u);
+  assert.doesNotMatch(output, /tanpa username/u);
 });
