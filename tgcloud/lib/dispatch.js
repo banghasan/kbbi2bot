@@ -59,7 +59,7 @@ export async function answerSearch({ message, argument, send }) {
   // Activity logging is observational; never hold up the user's search on it.
   void reportActivity({ message, query: validation.query, status });
   if (caughtError && status === 'source_error') {
-    await reportError({ type: 'KBBI source error', query: validation.query, error: caughtError, durationMs: Date.now() - startedAt });
+    await reportError({ message, type: 'KBBI source error', query: validation.query, error: caughtError, durationMs: Date.now() - startedAt });
   }
   return { status, query: status === 'ok' || status === 'not_found' ? validation.query : undefined };
 }

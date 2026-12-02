@@ -50,6 +50,7 @@ export default async function messageHandler(message) {
           break;
         }
         const sent = await reportError({
+          message,
           type: 'Manual log test',
           query: 'logtest',
           error: new Error('Pengujian error reporting'),

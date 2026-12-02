@@ -18,7 +18,8 @@ KBBI_ACTIVITY_LOG_ENABLED=false
 
 Aktifkan dengan `KBBI_ACTIVITY_LOG_ENABLED=true`, lalu jalankan `npm run deploy`.
 Log memakai `KBBI_LOG_CHAT_ID` dan `KBBI_LOG_THREAD_ID` yang sama dengan error
-reporting.
+reporting. Error reporting juga memakai identitas requester yang sama agar
+error dapat ditelusuri ke pengguna dan mode request-nya.
 
 ## Format log
 

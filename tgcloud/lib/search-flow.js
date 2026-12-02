@@ -69,13 +69,13 @@ export async function answerSearchWithProgress({ message, argument, answerSearch
     timedOut = true;
     if (error instanceof SearchTimeoutError) {
       await sendResult(renderSearchTimeout());
-      await report({ type: 'Search timeout', query: argument, error, durationMs: (typeof globalThis.performance?.now === 'function' ? globalThis.performance.now() : Date.now()) - startedAt });
+      await report({ message, type: 'Search timeout', query: argument, error, durationMs: (typeof globalThis.performance?.now === 'function' ? globalThis.performance.now() : Date.now()) - startedAt });
       return { status: 'timeout' };
     }
     console.error('search flow failed', error);
     await sendResult(renderSourceUnavailable());
     try {
-      await report({ type: 'Search flow error', query: argument, error, durationMs: (typeof globalThis.performance?.now === 'function' ? globalThis.performance.now() : Date.now()) - startedAt });
+      await report({ message, type: 'Search flow error', query: argument, error, durationMs: (typeof globalThis.performance?.now === 'function' ? globalThis.performance.now() : Date.now()) - startedAt });
     } catch (reportError) {
       console.error('search error reporting failed', reportError);
     }

@@ -24,7 +24,7 @@ function statusLabel(status) {
   }[status] ?? 'ℹ️ Selesai';
 }
 
-export function formatActivityLog(message, query, status = 'ok') {
+export function requesterFields(message) {
   const user = message?.from ?? message?.guest_bot_caller_user;
   const mode = message?.guest_query_id || message?.guest_bot_caller_user ? 'Guest' : 'Private';
   const userId = /^\d+$/u.test(String(user?.id ?? '')) ? String(user.id) : '';
@@ -34,15 +34,22 @@ export function formatActivityLog(message, query, status = 'ok') {
   const displayName = profileLink(clean(userName(user)));
   const username = user?.username
     ? profileLink(`@${clean(user.username, 64)}`)
-    : 'tanpa username';
+    : '';
+  const userLabel = username ? `${displayName} (${username})` : displayName;
   const chatType = clean(message?.chat?.type || 'guest', 32);
   return [
-    `# ![📚](tg://emoji?id=${CUSTOM_EMOJI_IDS.book}) Permintaan KBBI`,
-    '',
-    `![📌](tg://emoji?id=${CUSTOM_EMOJI_IDS.pin}) **Pengguna:** ${displayName} (${username})`,
+    `![📌](tg://emoji?id=${CUSTOM_EMOJI_IDS.pin}) **Pengguna:** ${userLabel}`,
     `![ℹ️](tg://emoji?id=${CUSTOM_EMOJI_IDS.info}) **ID:** \`${clean(user?.id ?? fallbackIdentity(message), 32)}\``,
     `![➡️](tg://emoji?id=${CUSTOM_EMOJI_IDS.arrow}) **Mode:** ${mode}`,
     `![💬](tg://emoji?id=${CUSTOM_EMOJI_IDS.chat}) **Chat:** ${chatType}`,
+  ];
+}
+
+export function formatActivityLog(message, query, status = 'ok') {
+  return [
+    `# ![📚](tg://emoji?id=${CUSTOM_EMOJI_IDS.book}) Permintaan KBBI`,
+    '',
+    ...requesterFields(message),
     `![📝](tg://emoji?id=${CUSTOM_EMOJI_IDS.query}) **Query:** \`${clean(query)}\``,
     `![📊](tg://emoji?id=${CUSTOM_EMOJI_IDS.stats}) **Hasil:** ${statusLabel(status)}`,
   ].join('<br>\n');
