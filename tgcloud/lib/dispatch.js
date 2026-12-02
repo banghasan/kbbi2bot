@@ -5,6 +5,7 @@ import { consumeRateLimit } from './limits.js';
 import { METRIC_KEYS } from './metrics.js';
 import { safeIncrement, userIdentity, validateSearch } from './handler-utils.js';
 import { reportError } from './error-reporter.js';
+import { reportActivity } from './activity-reporter.js';
 
 export async function answerSearch({ message, argument, send }) {
   const validation = validateSearch(argument);
@@ -12,6 +13,9 @@ export async function answerSearch({ message, argument, send }) {
     await send(renderInvalidInput());
     return { status: 'invalid' };
   }
+
+  // Activity logging is observational; never hold up the user's search on it.
+  void reportActivity({ message, query: validation.query });
 
   let limit;
   try {

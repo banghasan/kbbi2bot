@@ -22,6 +22,7 @@ function readDotEnv(path) {
 const env = readDotEnv(envPath);
 const chatId = (env.KBBI_LOG_CHAT_ID ?? '').trim();
 const threadId = chatId ? (env.KBBI_LOG_THREAD_ID ?? '').trim() : '';
+const activityLogEnabled = (env.KBBI_ACTIVITY_LOG_ENABLED ?? 'false').trim().toLowerCase() === 'true';
 const adminIds = [...new Set((env.KBBI_ADMIN_IDS ?? '').split(',').map((id) => id.trim()).filter(Boolean))];
 if (adminIds.some((id) => !/^[1-9]\d*$/.test(id))) {
   console.error('KBBI_ADMIN_IDS harus berisi Telegram user ID positif, dipisahkan koma.');
@@ -34,7 +35,7 @@ try {
   process.exit(1);
 }
 
-writeFileSync(configPath, `export const LOG_CONFIG = Object.freeze({\n  chatId: ${JSON.stringify(chatId)},\n  threadId: ${JSON.stringify(threadId)},\n});\nexport const ADMIN_IDS = Object.freeze(${JSON.stringify(adminIds)});\n`);
+writeFileSync(configPath, `export const LOG_CONFIG = Object.freeze({\n  chatId: ${JSON.stringify(chatId)},\n  threadId: ${JSON.stringify(threadId)},\n});\nexport const ACTIVITY_LOG_ENABLED = ${activityLogEnabled};\nexport const ADMIN_IDS = Object.freeze(${JSON.stringify(adminIds)});\n`);
 console.log('Generated tgcloud/lib/runtime-config.js');
 
 const result = spawnSync('npx', ['tgcloud', 'push', ...process.argv.slice(2)], {
