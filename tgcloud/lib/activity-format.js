@@ -54,6 +54,6 @@ export function formatActivityLog(message, query, status = 'ok') {
     '',
     ...requesterFields(message),
     `![📝](tg://emoji?id=${CUSTOM_EMOJI_IDS.query}) **Query:** \`${clean(query)}\``,
-    `![📊](tg://emoji?id=${CUSTOM_EMOJI_IDS.stats}) **Hasil:** ${statusLabel(status)}`,
+    statusLabel(status),
   ].join('<br>\n');
 }

@@ -13,7 +13,7 @@ test('activity log includes identity, mode, chat type, and query', () => {
   assert.match(output, /\*\*Mode:\*\* Private/u);
   assert.match(output, /\*\*Chat:\*\* private/u);
   assert.match(output, /\*\*Query:\*\* `rumah sakit`/u);
-  assert.match(output, /\*\*Hasil:\*\* !\[✅\]\(tg:\/\/emoji\?id=4956454790012863177\) Ditemukan/u);
+  assert.match(output, /!\[✅\]\(tg:\/\/emoji\?id=4956454790012863177\) Ditemukan/u);
   assert.match(output, /<br>/u);
 });
 
