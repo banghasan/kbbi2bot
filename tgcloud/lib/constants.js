@@ -36,4 +36,8 @@ export const CUSTOM_EMOJI_IDS = Object.freeze({
   processing: '6113844439292054570',
   notFound: '5212992409213872592',
   support: '5911271585221710692',
+  chat: '5213307977640979750',
+  query: '5235570365094188078',
+  found: '4956454790012863177',
+  notFoundResult: '5438630285635757876',
 });

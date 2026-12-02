@@ -4,12 +4,12 @@ import { richMessage } from './formatter.js';
 import { logTarget } from './log-target.js';
 import { formatActivityLog } from './activity-format.js';
 
-export async function reportActivity({ message, query }) {
+export async function reportActivity({ message, query, status }) {
   if (!ACTIVITY_LOG_ENABLED || !LOG_CONFIG?.chatId) return false;
   try {
     await api.sendRichMessage({
       ...logTarget(LOG_CONFIG),
-      rich_message: richMessage(formatActivityLog(message, query)),
+      rich_message: richMessage(formatActivityLog(message, query, status)),
     });
     return true;
   } catch (error) {

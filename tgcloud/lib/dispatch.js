@@ -14,9 +14,6 @@ export async function answerSearch({ message, argument, send }) {
     return { status: 'invalid' };
   }
 
-  // Activity logging is observational; never hold up the user's search on it.
-  void reportActivity({ message, query: validation.query });
-
   let limit;
   try {
     limit = await consumeRateLimit(userIdentity(message));
@@ -27,6 +24,7 @@ export async function answerSearch({ message, argument, send }) {
   if (!limit.allowed) {
     await safeIncrement(METRIC_KEYS.rateLimited);
     await send(renderRateLimited(limit.retryAfterSeconds));
+    void reportActivity({ message, query: validation.query, status: 'rate_limited' });
     return { status: 'rate_limited' };
   }
 
@@ -58,6 +56,8 @@ export async function answerSearch({ message, argument, send }) {
     }
   }
   await send(markdown, replyMarkup);
+  // Activity logging is observational; never hold up the user's search on it.
+  void reportActivity({ message, query: validation.query, status });
   if (caughtError && status === 'source_error') {
     await reportError({ type: 'KBBI source error', query: validation.query, error: caughtError, durationMs: Date.now() - startedAt });
   }

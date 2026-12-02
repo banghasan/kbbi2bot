@@ -22,12 +22,21 @@ reporting.
 
 ## Format log
 
-Satu pesan dibuat ketika pencarian valid diterima, baik dari mode private maupun
-guest. Informasi yang dicatat:
+Satu pesan dibuat ketika pencarian valid selesai diproses, baik dari mode private
+maupun guest. Informasi yang dicatat:
 
 - Nama tampilan, username jika tersedia, dan Telegram user ID.
 - Mode request dan tipe chat.
 - Query yang diminta.
+- Status hasil pencarian: ditemukan, tidak ditemukan, rate limit, sibuk, atau
+  sumber tidak tersedia.
+
+Nama tampilan dan username ditautkan ke profil Telegram menggunakan user ID,
+sehingga dapat diklik langsung dari pesan log. Activity log dikirim setelah
+proses pencarian selesai agar status hasilnya akurat.
+
+Setiap field ditampilkan pada baris terpisah menggunakan pemisah rich message
+`<br>`, dengan custom emoji yang tersedia untuk judul, pengguna, ID, dan mode.
 
 Request yang terkena rate limit tetap dicatat agar aktivitas dan kemungkinan
 flood dapat terlihat. Definisi KBBI, token, serta isi respons tidak dicatat.

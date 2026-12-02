@@ -29,5 +29,5 @@ Error `tidak ditemukan`, rate limit, dan hasil normal tidak dikirim ke grup log.
 Log aktivitas bersifat opsional dan default-nya nonaktif. Jika
 `KBBI_ACTIVITY_LOG_ENABLED=true`, setiap pencarian valid dicatat ke chat/topic
 yang sama dengan error reporting. Log berisi nama, username/ID pengguna, mode,
-tipe chat, dan query; definisi hasil tidak dicatat. Request rate-limited juga
-dicatat untuk membantu melihat aktivitas atau flood.
+tipe chat, query, dan status hasil; definisi hasil tidak dicatat. Request
+rate-limited juga dicatat untuk membantu melihat aktivitas atau flood.
